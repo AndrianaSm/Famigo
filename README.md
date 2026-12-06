@@ -7,9 +7,22 @@ At the centre of the app is a **Weekly Family Meeting**: parents and children ta
 the child suggests and chooses tasks, and together they pick a shared offline family activity.
 The parent records the agreed plan; the child then follows it in a simple **My Day** view with optional hints and positive feedback.
 
-The app was built for the *User-Centered Design* course at the University of Fribourg (Autumn Semester 2026)
-by Group 11: Ashritha Minukuri, Andriana Sima and Vilas Harapanahalli.
+The app was built for the *User-Centered Design* course at the University of Fribourg (Autumn Semester 2026),
+given by Prof. Denis Lalanne, by Group 11: Andriana Sima, Ashritha Minukuri and Vilas Harapanahalli.
 It is a working implementation of our Figma prototype and includes an **experiment mode** used for our controlled evaluation.
+
+## Project deliverables
+
+| Deliverable | Where |
+|---|---|
+| **Final report** (ACM SIG format) | [`docs/report/UCD26_Group11_Sima_Minukuri_Harapanahalli.pdf`](docs/report/UCD26_Group11_Sima_Minukuri_Harapanahalli.pdf) · LaTeX source: [`famigo_report.tex`](docs/report/famigo_report.tex) |
+| **Final presentation** | [`docs/presentation/Famigo_Final_Presentation.pdf`](docs/presentation/Famigo_Final_Presentation.pdf) · PowerPoint: [`UCD26_Group11_Sima_Minukuri_Harapanahalli.pptx`](docs/presentation/UCD26_Group11_Sima_Minukuri_Harapanahalli.pptx) |
+| Intermediary presentation | [`docs/presentation/Famigo_Intermediary_Presentation.pdf`](docs/presentation/Famigo_Intermediary_Presentation.pdf) |
+| Low-fidelity wireframes | First version with points and photo proof: [`01-early-wireframes-points.png`](docs/wireframes/01-early-wireframes-points.png) · revised version: [`02-revised-wireframes.png`](docs/wireframes/02-revised-wireframes.png) |
+| **Evaluation data** (anonymised, 6 children) | [`docs/evaluation/data/famigo_all_participants.csv`](docs/evaluation/data/famigo_all_participants.csv) · column descriptions in [`docs/evaluation/README.md`](docs/evaluation/README.md) |
+| Analysis script (reproduces the results table) | [`docs/evaluation/analysis.py`](docs/evaluation/analysis.py) |
+| Figma prototype | [figma.com/design/nu9ymBAIc30ad62Jr6f33i/Famigo](https://www.figma.com/design/nu9ymBAIc30ad62Jr6f33i/Famigo) |
+| Working app (this repository) | see [Running the app](#running-the-app) |
 
 <p align="center">
   <img src="docs/screenshots/01-welcome.png" width="200" alt="Welcome screen">
@@ -79,7 +92,7 @@ Open it with **"Researcher mode"** at the bottom of the Welcome screen.
 
 | Condition | What happens |
 |---|---|
-| **A · Meeting** | A researcher plays the parent and runs the Weekly Family Meeting with the child: the child picks 4 of 6 tasks (or suggests their own) and a family activity. |
+| **A · Meeting** | One of the three researchers plays the parent and runs the Weekly Family Meeting with the child: the child picks 4 of 6 tasks (or suggests their own) and a family activity. |
 | **B · Assigned** | No discussion. The 4 tasks appear in the app: *"You have 4 new tasks"*. No family activity. |
 
 Each condition is followed by the same steps, which the app guides:
@@ -115,6 +128,26 @@ Use **Delete all saved data** before starting real sessions to remove test runs.
 
 ---
 
+## Evaluation results
+
+We ran the experiment with **6 children aged 9–13** (within-subject, order and task sets counterbalanced).
+Full details are in the report; the data and the analysis script are in [`docs/evaluation/`](docs/evaluation/).
+
+| Measure | A · Meeting | B · Assignment | p |
+|---|---|---|---|
+| Tasks completed (of 8) | 7.17 | 7.00 | 0.74 |
+| Extra task accepted (of 6) | 4 | 4 | – |
+| Tasks recalled (of 4) | 3.17 | 3.50 | 0.47 |
+| Mean of the 5 smiley ratings (post-hoc) | 4.13 | 3.73 | 0.012 |
+
+*p: two-tailed paired-samples t-test (df = 5).*
+
+- **Behaviour (H1–H3) did not differ.** Completion was close to the maximum in both conditions (in 6 of 12 sessions the child did all 8 tasks), a ceiling effect.
+- **Feelings (H4) were partly supported.** All six children rated the meeting higher on average (combined score, p = 0.012), mainly for *"my opinion counted"* and *"these feel like my own tasks"*, but no single item differed significantly and the combined score was chosen post hoc.
+- With six children and a combined score chosen after seeing the data, these results are **exploratory**: the meeting changed how children felt about their tasks, not (yet) what they did.
+
+---
+
 ## Tech stack
 
 - **Kotlin Multiplatform** with **Compose Multiplatform** (shared UI for Android and iOS)
@@ -135,6 +168,12 @@ shared/src/commonMain/kotlin/com/example/famigo/
     └── screens/            onboarding, parent, meeting, child and experiment screens
 androidApp/                 Android entry point
 iosApp/                     iOS entry point (Xcode project)
+docs/
+├── report/                 final report (PDF and LaTeX source)
+├── presentation/           final and intermediary presentations
+├── evaluation/             anonymised data and analysis script
+├── wireframes/             low-fidelity wireframes (first and revised version)
+└── screenshots/            screenshots used in this README
 ```
 
 ## Running the app
@@ -152,5 +191,5 @@ iosApp/                     iOS entry point (Xcode project)
 
 ## Credits
 
-- Design and research: Group 11, User-Centered Design, University of Fribourg
+- Design and research: Group 11 (Andriana Sima, Ashritha Minukuri, Vilas Harapanahalli), User-Centered Design, University of Fribourg
 - Font: [Nunito](https://github.com/googlefonts/nunito) by The Nunito Project Authors, licensed under the SIL Open Font License 1.1 (see `shared/src/commonMain/composeResources/font/OFL.txt`)

@@ -1,0 +1,396 @@
+\documentclass[sigconf]{acmart}
+
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\acmConference[UCD26]{User Centred Design}{December 2026}{Fribourg, Switzerland}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{balance}
+
+\setlist{nosep,leftmargin=*}
+
+\title[Famigo: Growing Together Through Shared Family Routines]
+{Famigo: Growing Together Through Shared Family Routines}
+
+\author{Andriana Sima}
+\affiliation{
+    \institution{University of Fribourg}
+    \city{Fribourg}
+    \country{Switzerland}
+}
+\authornote{
+This article was written in the context of the User Centred Design class, University of Fribourg 2026, given by Prof. Denis Lalanne.
+}
+
+\author{Ashritha Minukuri}
+\affiliation{
+    \institution{University of Fribourg}
+    \city{Fribourg}
+    \country{Switzerland}
+}
+
+\author{Vilas Harapanahalli}
+\affiliation{
+    \institution{University of Bern}
+    \city{Bern}
+    \country{Switzerland}
+}
+
+\renewcommand{\shortauthors}{Minukuri, Sima, and Harapanahalli}
+
+\begin{document}
+
+\begin{abstract}
+Famigo is a mobile application designed to help families move from assigning household tasks toward shared responsibility. Its core feature is a Weekly Family Meeting in which parents and children discuss the coming week, agree on responsibilities, and optionally choose an offline family activity. We first conducted exploratory questionnaires with 50 children and 51 parents, then developed personas, scenarios, wireframes, a Figma prototype, and a working mobile application. A controlled within-subject evaluation with six children compared tasks agreed during a family meeting with tasks simply assigned by a researcher acting as parent. Children completed 7.17/8 tasks in the meeting condition and 7.00/8 in the assignment condition; optional extra-task acceptance was 4/6 in both. Recall was 3.17/4 versus 3.50/4, while the five-item subjective rating was 4.13 versus 3.73. Thus, the behavioural hypotheses were not supported, but the meeting condition received a higher overall rating from all six children, especially for perceived voice and ownership. With six participants, the findings are exploratory.
+\end{abstract}
+
+\maketitle
+
+% =========================================================
+% INTRODUCTION
+% =========================================================
+
+\section{Introduction and Project Overview}
+
+\subsection{The Problem}
+
+In many families, household chores follow a familiar cycle: a parent assigns a task, the child forgets or delays it, and the parent reminds them again. Children may not always understand what is expected of them, and they may feel that responsibilities are handed down without their input. Parents, meanwhile, want routines to work while also helping children become more independent. A digital tool can make agreed responsibilities visible, but it should support family communication rather than replace it or increase screen time.
+
+\subsection{Our Solution}
+
+Famigo is built around sharing responsibility instead of simply assigning it. Once a week, parent and child hold a Weekly Family Meeting. They look at the coming week, discuss what needs to be done, suggest tasks, decide who does what and when, and optionally choose a shared offline activity such as a walk or board-game evening. The parent records the agreed plan in the app. During the week, the child uses My Day to see relevant tasks, open optional hints, mark tasks as Done or Later, and view progress.
+
+\subsection{Objectives and Context of Use}
+
+The project had five main objectives: help children understand and own agreed responsibilities; give them a real opportunity to voice preferences; help parents communicate expectations with fewer reminders; encourage positive feedback and family time; and remain simple, private, and appropriate for children. These objectives follow the course theme of supporting the sustainability of society and promoting human values: Famigo aims at social sustainability by helping children build lasting habits of responsibility and independence, sharing household work more fairly within the family, and encouraging time together away from screens, while some tasks, such as recycling and watering plants, also bring everyday care for the environment into family routines. The target users are children aged 8--15 and their parents or guardians. The home and existing family routines form the main environment, with parent--child discussion at the centre.
+
+% =========================================================
+% DESIGN PROCESS
+% =========================================================
+
+\section{Design Process}
+
+\subsection{Milestone 1: Exploratory Study}
+
+\textbf{Method.}
+Before designing, we investigated household responsibilities, reminders, motivation, rewards, family discussions, screen time, and privacy. We created separate Google Forms for children and parents, with mainly closed questions and a few optional open questions. We obtained 50 child and 51 parent responses through convenience and snowball sampling, including WhatsApp groups and personal networks; the sample was not representative. About 22\% of child respondents selected ``22'' as their age and about 10\% reported being under nine, so demographic results should be interpreted cautiously.
+
+\textbf{Findings.}
+Among children, 40\% said parents tell them what to do, while 18\% agreed on tasks together. Forty-four percent sometimes forgot tasks or needed reminders. Main barriers were lack of time (40\%), boredom (32\%), and wanting to do something else (30\%). The most common motivator was doing tasks together with family (44\%), followed by praise (38\%), progress (34\%), rewards (32\%), and choosing tasks (30\%). Forty-two percent wanted to help choose tasks or rewards and another 42\% selected ``maybe''. Parents reported frequent reminders for 49\% of children; praise (57\%) and responsibility (45\%) were common motivators. About 63\% were positive toward points or rewards, while 65\% were concerned about screen time and 61\% about privacy.
+
+These findings produced five requirements: children should suggest and discuss tasks; weekly planning and daily execution should be simple; motivation should include offline family activities; families should be able to choose a motivation approach; and privacy should be protected through minimal data collection, no photo verification, and no public rankings.
+
+\subsection{Milestone 2: Personas and Scenario}
+
+Nefeli, 10, is a child who sometimes forgets responsibilities and wants independence, clear instructions, and a genuine say in family decisions. Melina, 41, is a full-time working parent who wants smoother routines while supporting her daughter's independence and privacy. In the main Sunday scenario, the family reviews the previous week, looks ahead, suggests responsibilities, agrees on who does what and when, and optionally chooses an offline family goal such as a walk. During the week Nefeli checks My Day, completes tasks, asks for help if necessary, and sees progress before the next family review.
+
+\subsection{Milestone 3: Design Choices and Design Rationale}
+
+Based on the exploratory study, we compared our first concept with alternative design directions. The first concept was a parent-controlled task manager, in which parents assign tasks, set point values and approve each completed task, with a photo as proof. Alternatives we rejected for individual features included public rankings, a single points system for all children, automatic task assignment, and frequent notifications. The direction we chose was a shared planning approach built around a Weekly Family Meeting, in which parent and child agree on tasks together and the app records the agreement.
+
+We chose this direction because it best matched our findings: many children wanted a say in their tasks, doing tasks together with the family was the most common motivator, and parents were concerned about screen time and privacy. The parent-controlled concept would keep children passive and require constant checking, while public rankings or a single points system would focus on competition and external rewards, which not all parents accepted. To respect different family preferences, we kept points as an option alongside a no-points approach based on a shared family goal.
+
+Famigo shares ideas with Montessori education, including independence, choice within limits, the adult as guide, and practical everyday life \cite{montessori,marshall}, but is not presented as a Montessori method. Self-Determination Theory informed the emphasis on autonomy, competence, and relatedness \cite{ryan}. Privacy and wellbeing guided further choices: there are no public profiles, leaderboards, stranger messaging, or camera requirements, and interactions point toward offline family activities.
+
+\subsection{Milestone 4: Low-Fidelity Prototype}
+
+We first sketched low-fidelity wireframes of the parent and child flows. The early version still followed a task-and-points logic: parents assigned tasks with point values, children uploaded a photo as proof, and parents approved each task. Walking through these wireframes showed that this could turn Famigo into a monitoring tool and increase phone use for both parent and child. We therefore revised the flows toward independence, shared decision-making, broader goals, family discussion, and offline activities (Table~\ref{tab:changes}).
+
+\begin{table}[t]
+\caption{Main design changes during iteration.}
+\label{tab:changes}
+\centering
+\small
+\begin{tabular}{p{0.40\columnwidth}p{0.43\columnwidth}}
+\toprule
+\textbf{Early idea} & \textbf{Final direction}\\
+\midrule
+Photo upload as proof and parent review
+& No camera or photo step\\
+
+One points system for everyone
+& Points or no-points approach\\
+
+Parent approves every task
+& Less verification and weekly overview\\
+
+Parent assigns tasks
+& Weekly Family Meeting\\
+
+Daily checklist as main screen
+& My Day with broader goals and optional hints\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Milestone 5: Working Application and Evaluation Preparation}
+
+Building on the revised wireframes, we created an interactive Figma prototype and refined the interaction flows. The parent experience includes the dashboard, Weekly Family Meeting, responsibility discussion, task selection, motivation choice, shared activity suggestions, agreement confirmation, and weekly overview. The child experience includes the family dashboard, My Day, task details, optional hints, completion, feedback, progress, and the family plan.
+
+We implemented the design as a working mobile application using Kotlin and Compose Multiplatform. It includes parent and child flows plus a researcher experiment mode for the two conditions, simulated Monday--Friday weeks, participant codes, interaction logging, and CSV export. The visual design uses warm pastel colours, rounded cards, simple illustrations, and recurring family characters to remain welcoming and easy to scan.
+
+% =========================================================
+% CONTROLLED EVALUATION
+% =========================================================
+
+\section{Controlled Evaluation}
+
+\subsection{Research Question and Hypotheses}
+
+The controlled study tested the central idea behind Famigo:
+
+\emph{Does agreeing on tasks in a family meeting make children more willing to do them than simply being given the tasks?}
+
+We formulated four hypotheses. H1 predicted more completed tasks after the meeting. H2 predicted that more children would accept an optional extra task after the meeting. H3 predicted better task recall after the meeting. H4 predicted higher subjective ratings after the meeting.
+
+\subsection{Design and Conditions}
+
+We used a within-subject design in which every child experienced both conditions. In Condition A (Meeting + Famigo), one of the three researchers acted as parent, discussed responsibilities with the child, agreed on four tasks, and included a shared family activity. In Condition B (Simple Assignment), there was no planning discussion and the tasks were simply presented. No points were used in either condition so that the comparison focused on meeting versus assignment.
+
+Two task sets of similar difficulty were used, each with six tasks. Set 1 contained setting the table, feeding the pet, tidying the desk, packing the school bag, taking out the recycling, and folding clean clothes. Set 2 contained clearing the table, watering the plants, making the bed, preparing clothes for the next day, emptying the dishwasher, and sorting the laundry by colour. In Condition A, the child chose four of the six tasks together with the researcher and could also suggest a task of their own. In Condition B, the first four tasks of the set were assigned. The optional extra task asked at the end of each condition was not part of the sets (``Help carry the groceries'' for Set 1, ``Help prepare a snack for the family'' for Set 2). The four tasks were distributed across five simulated weekdays, producing eight task occasions.
+
+\begin{table}[t]
+\caption{Participants and activities in the controlled evaluation. A = Meeting + Famigo, B = Simple Assignment.}
+\label{tab:participants}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Code} & \textbf{Age} & \textbf{Order} &
+\textbf{Set (1st/2nd)} & \textbf{Researcher}\\
+\midrule
+P01 & 13 & A$\rightarrow$B & Set 1 / Set 2 & Andriana\\
+P02 & 12 & B$\rightarrow$A & Set 1 / Set 2 & Andriana\\
+P03 & 9  & A$\rightarrow$B & Set 2 / Set 1 & Ashritha\\
+P04 & 11 & B$\rightarrow$A & Set 2 / Set 1 & Ashritha\\
+P05 & 10 & A$\rightarrow$B & Set 1 / Set 2 & Vilas\\
+P06 & 11 & B$\rightarrow$A & Set 1 / Set 2 & Vilas\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Procedure and Measures}
+
+Each session was planned to take approximately 25--30 minutes, although the actual duration varied between sessions. After an introduction, parental consent and child assent, the child completed the first condition and simulated week. After each condition, the child had two minutes of free exploration and answered five smiley-scale questions from 1 (not at all) to 5 (very much): enjoyment of planning, whether their opinion counted, whether the tasks felt like their own, willingness to do the tasks, and app ease of use. The researcher then asked whether the child would help with one additional task.
+
+A four-minute spot-the-difference activity provided distraction before recall. The child was then asked to name the four tasks from that condition. The second condition repeated the same process using the other task set. Three children started with A and three with B. Two sessions were conducted by each team member.
+
+The main behavioural measure was tasks marked Done out of eight task occasions. The app also logged Later and untouched tasks, time and screens needed to reach My Day, wrong turns, hints, planning duration, and free-exploration behaviour. The researcher recorded help requests and observations. After both conditions, the child was asked which approach they preferred and which made them more motivated.
+
+\subsection{Analysis Plan}
+
+For paired measures we compared A and B using means and two-tailed paired-samples t-tests, as our design was within-group. Counts were used for extra-task acceptance and preference measures. The t-test assumes normally distributed differences, which cannot be verified with only six paired participants, so the analysis is exploratory. The combined five-item rating was calculated after seeing the data rather than being specified as a primary outcome beforehand, so its $p$-value should be interpreted cautiously and without a multiple-comparison correction.
+
+% =========================================================
+% RESULTS
+% =========================================================
+
+\section{Results}
+
+\begin{table}[t]
+\caption{Results of the controlled evaluation ($n=6$; $p$: two-tailed paired-samples t-test, $df=5$).}
+\label{tab:results}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Measure} & \textbf{A: Meeting} &
+\textbf{B: Assignment} & \textbf{$p$}\\
+\midrule
+Tasks completed (8) & 7.17 & 7.00 & 0.74\\
+Extra task accepted (6) & 4 & 4 & --\\
+Tasks recalled (4) & 3.17 & 3.50 & 0.47\\
+Q1 Enjoyed planning & 4.17 & 4.17 & 1.00\\
+Q2 Opinion counted & 4.33 & 3.67 & 0.24\\
+Q3 Own tasks & 4.17 & 3.50 & 0.10\\
+Q4 Want to do tasks & 3.67 & 3.67 & 1.00\\
+Q5 App was easy & 4.33 & 3.67 & 0.10\\
+Mean Q1--Q5 & 4.13 & 3.73 & 0.012\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Task Completion and Recall}
+
+Children completed 7.17 of 8 task occasions after the meeting and 7.00 after simple assignment. The difference was negligible ($p=0.74$), so H1 was not supported. Extra-task acceptance was also identical at 4 of 6 children in each condition, providing no support for H2. Recall was slightly higher after assignment, 3.50 versus 3.17 of four tasks ($p=0.47$), so H3 was not supported.
+
+The high completion scores suggest a ceiling effect. In six of the twelve sessions, children completed all eight task occasions. The simulated tasks were short, there were no real household consequences, and the prominent Done action may have encouraged completion in both conditions. These factors make it difficult for a small difference in willingness to appear as a difference in completion.
+
+\subsection{Subjective Ratings}
+
+The five subjective items produced a mean rating of 4.13 in A and 3.73 in B. All six children gave the meeting condition a higher overall rating. The strongest differences were in whether the child's opinion counted (4.33 vs. 3.67), whether the tasks felt like their own (4.17 vs. 3.50), and app ease of use (4.33 vs. 3.67). Enjoyment of planning was identical at 4.17, and willingness to do the tasks was also identical at 3.67.
+
+The post-hoc combined score gave $p=0.012$, but this was not part of the original analysis plan; therefore H4 is only partly supported.
+
+\subsection{Usability and Observations}
+
+Reaching My Day for the first time took approximately 10 seconds in A and 13 seconds in B. Two wrong turns were recorded, both in B, while two hints were opened in A. Help requests were equal at four per condition. During free exploration, children generally used far less than the two minutes available. These observations suggest that the basic navigation was usable, although the small sample prevents a strong usability claim.
+
+The evaluation notes showed variation between children. Some completed tasks independently without requesting help, while others needed a prompt to start. The results therefore support the use of optional hints and a clear daily view rather than assuming that all children require the same amount of guidance.
+
+\subsection{Preferences}
+
+Only two of the six children (P01 and P02) answered the final questions; both preferred the meeting condition. As reasons, they mentioned the discussion about the tasks, doing the tasks together with their parents, and understanding better what they needed to do. These comments are consistent with the exploratory finding that doing tasks together with family was the most frequently reported motivator. Because the other four children did not answer, these qualitative observations are treated as supporting evidence rather than a statistical result.
+
+% =========================================================
+% DISCUSSION
+% =========================================================
+
+\section{Discussion}
+
+\subsection{What the Results Suggest}
+
+The study does not show that a family meeting makes children complete more tasks in the short term. Completion, extra-task acceptance, and recall were similar between conditions. However, the subjective results point to a different effect: shared planning may change how children experience responsibilities even when their immediate behaviour does not change.
+
+The largest rating differences were precisely on the aspects the meeting was intended to influence: having a voice and feeling that the tasks belonged to the child. This is compatible with the autonomy component of Self-Determination Theory \cite{ryan}. A child may complete a task because a parent instructed them to do it, while still feeling that they had little control over the decision. Famigo instead gives the child an opportunity to discuss the task before it becomes part of the weekly plan.
+
+The qualitative comments also support this interpretation. Children mentioned the discussion about the tasks, doing them together with their parents, and understanding better what they needed to do as reasons for preferring the meeting condition. This connects directly to the exploratory result that family interaction was a common motivator. The meeting may therefore be valuable less as a mechanism for increasing the number of completed chores immediately and more as a mechanism for making responsibilities feel shared and understandable.
+
+\subsection{Limitations}
+
+Several limitations restrict the conclusions. First, only six children participated, recruited through the team's networks. Second, one of the researchers played the parent, so the meeting was not a natural parent--child conversation. Third, the week was simulated and no real chores were performed, meaning the study measured short-term prototype behaviour rather than routine formation at home. Fourth, Condition A combined the family discussion with a shared activity, so their separate effects cannot be identified. Fifth, children may have tried to please the researcher.
+
+The counterbalanced within-subject design reduces some between-child variation, but six participants cannot provide reliable evidence of small behavioural effects. The combined five-item rating was also calculated after seeing the results and was not corrected for multiple testing. Finally, the team conducted the sessions themselves on different phones and at different times, which introduces additional uncontrolled variation.
+
+\subsection{Reflection: What Worked and What We Would Do Differently}
+
+\textbf{What worked.} Running the exploratory questionnaires before designing gave us concrete requirements, most importantly that children wanted a say in their tasks and were motivated by doing tasks with their family. Walking through the low-fidelity wireframes early showed that the first task-and-points concept would turn the app into a monitoring tool, and changing direction at that stage was much cheaper than after building the prototype. Building the experiment mode into the working application also worked well: the app guided each researcher through the same steps, logged most measures automatically and exported them as CSV, which kept the procedure consistent across three researchers and three phones.
+
+\textbf{What we would do differently.} First, we would pilot the questionnaires: about a fifth of the children selected an implausible age, which simple answer validation would have prevented. Second, our first evaluation plan compared the points and no-points approaches through a questionnaire only; after feedback we changed it to test the meeting itself through observed behaviour, and next time we would start from the central design decision. Third, we would pilot the controlled study with one or two children before the real sessions. A pilot would likely have revealed the ceiling effect in task completion, that most children did not answer the final questions, and that the first rating item asked about planning even in Condition B, where no planning took place. Finally, we would define the primary subjective outcome before collecting data instead of combining the five items afterwards.
+
+\subsection{Future Work}
+
+A larger study should involve real parent--child pairs and observe routines over several weeks. The next experiment should separate the effects of discussion, task choice, and shared activity. It should also compare the points and no-points approaches directly because the exploratory results showed different views between children and parents. Longer-term measures could examine reminder frequency, independence, routine formation, and whether the feeling of ownership eventually translates into more reliable behaviour.
+
+\section{Conclusion}
+
+Famigo was designed to turn household responsibilities into something families agree on together rather than something parents simply assign. The project progressed from exploratory research through personas, scenarios, wireframes, iterative design, a working application, and controlled evaluation. In the six-child study, the meeting condition did not increase task completion, extra-task acceptance, or recall. It did, however, receive higher subjective ratings, particularly for perceived voice and ownership. The results therefore support keeping the Weekly Family Meeting as the central idea of Famigo while testing its effect on real behaviour over longer periods with real families.
+
+\subsection{Design Implications}
+
+The evaluation suggests three practical implications for the next Famigo iteration. First, the Weekly Family Meeting should remain central because it gave children a clearer opportunity to express preferences and experience responsibility as shared. Second, the daily interface should remain lightweight: high completion and low help demand suggest that children did not need extensive guidance during the simulated week. Third, evaluation should focus on longer-term ownership and routine formation rather than only counting completed tasks, because short simulated tasks produced little room for behavioural differences to emerge.
+
+% =========================================================
+% CONTRIBUTIONS
+% =========================================================
+
+\section{Individual Contributions}
+
+All three students contributed to the project concept, design discussions, design rationale, planning of the controlled evaluation, final presentation, and final report. Each student also ran two controlled evaluation sessions with their own phone and participants. Our individual work was divided as follows.
+
+\begin{itemize}
+
+\item
+\textbf{Andriana Sima:}
+Implemented the mobile application, including the final prototype and the experiment mode used in the evaluation. Created wireframes and contributed to the final design and the decisions about the user flows. Ran evaluation sessions P01 and P02.
+
+\item
+\textbf{Ashritha Minukuri:}
+Led the exploratory research by developing the children's and parents' questionnaires, distributing them, and collecting the responses. Structured and analysed the collected data, including the percentages and key findings that informed the design direction and design decisions. Contributed to the final design and user flows, and wrote the main sections of the report. Ran evaluation sessions P03 and P04.
+
+\item
+\textbf{Vilas Harapanahalli:}
+Built the interactive Figma prototype based on our wireframes and the questionnaire findings. Distributed the questionnaires and collected the answers. Created wireframes and contributed to the final design and decisions about the user flows. Ran evaluation sessions P05 and P06.
+
+\end{itemize}
+
+% =========================================================
+% ACKNOWLEDGMENTS
+% =========================================================
+
+\section{Acknowledgments}
+
+We thank the children and parents who answered our questionnaires and took part in the controlled evaluation. We also thank Prof. Denis Lalanne and the teaching team for their guidance throughout the User Centred Design course. AI tools were used for idea structuring, language editing, and implementation support; all project decisions, research, evaluation, analysis, and final content were produced and reviewed by the authors.
+
+% =========================================================
+% PAGE 5:
+% REFERENCES ON LEFT + APPENDIX ON RIGHT
+% =========================================================
+
+\clearpage
+\onecolumn
+\thispagestyle{plain}
+
+\noindent
+\begin{minipage}[t]{0.47\textwidth}
+
+\begin{thebibliography}{3}
+
+\bibitem{montessori}
+Association Montessori Internationale.
+n.d.
+
+Montessori programmes.
+\url{https://montessori-ami.org/about-montessori/montessori-programmes}.
+
+\bibitem{marshall}
+Chloe Marshall.
+2017.
+
+Montessori education: A review of the evidence base.
+\emph{npj Science of Learning} 2, Article 11.
+\url{https://doi.org/10.1038/s41539-017-0012-7}.
+
+\bibitem{ryan}
+Richard M. Ryan and Edward L. Deci.
+2000.
+
+Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.
+\emph{American Psychologist} 55, 1, 68--78.
+\url{https://doi.org/10.1037/0003-066X.55.1.68}.
+
+\end{thebibliography}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+
+\section*{Appendix: Evaluation Materials}
+
+\textbf{Task sets.}
+Set 1 consisted of setting the table, feeding the pet, tidying the desk, packing the school bag, taking out the recycling, and folding clean clothes. Set 2 consisted of clearing the table, watering the plants, making the bed, preparing clothes for the next day, emptying the dishwasher, and sorting the laundry by colour. Each condition used one set, with order counterbalanced across participants. In Condition A the child chose four of the six tasks; in Condition B the first four tasks were assigned.
+
+\medskip
+
+\textbf{Subjective questions.}
+After each condition, children rated five statements from 1 (not at all) to 5 (very much):
+
+\begin{enumerate}
+    \item I enjoyed planning my tasks this way.
+    \item I felt that my opinion counted.
+    \item These feel like my own tasks.
+    \item I want to do these tasks.
+    \item Using the app was easy.
+\end{enumerate}
+
+\textbf{Recall and extra-task checks.}
+After a four-minute spot-the-difference distraction, the researcher asked the child to recall the four tasks of that condition. The researcher also asked whether the child would help with one additional family task (``Help carry the groceries'' for Set 1, ``Help prepare a snack for the family'' for Set 2).
+
+\medskip
+
+\textbf{Project Materials.}
+The following materials are available online:
+\begin{itemize}
+    \item \textbf{Figma Prototype:}
+    \url{https://www.figma.com/design/nu9ymBAIc30ad62Jr6f33i/Famigo}
+
+    \item \textbf{Working Application and Source Code:}
+    \url{https://github.com/AndrianaSm/Famigo}
+
+    \item \textbf{Children's Questionnaire:}
+    \url{https://docs.google.com/forms/d/e/1FAIpQLSfO59NLDv6fHXPl0xZT9zyZmm3MZ1fsmlacxOuDe_ZSVIOxCQ/viewform?usp=dialog}
+
+    \item \textbf{Parents' Questionnaire:}
+    \url{https://docs.google.com/forms/d/e/1FAIpQLSfjE0Wuy4PlE8-dsHD1Y3iP7IHx-8tTMWKQqcQ7luTCruqOcw/viewform?usp=dialog}
+\end{itemize}
+
+\medskip
+
+This appendix contains supplementary evaluation materials only; no additional experiments were conducted beyond the controlled evaluation described in the main report.
+
+\end{minipage}
+
+\end{document}
