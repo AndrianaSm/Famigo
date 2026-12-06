@@ -17,6 +17,7 @@ It is a working implementation of our Figma prototype and includes an **experime
 |---|---|
 | **Final report** (ACM SIG format) | [`docs/report/UCD26_Group11_Sima_Minukuri_Harapanahalli.pdf`](docs/report/UCD26_Group11_Sima_Minukuri_Harapanahalli.pdf) · LaTeX source: [`famigo_report.tex`](docs/report/famigo_report.tex) |
 | **Final presentation** | [`docs/presentation/Famigo_Final_Presentation.pdf`](docs/presentation/Famigo_Final_Presentation.pdf) · PowerPoint: [`UCD26_Group11_Sima_Minukuri_Harapanahalli.pptx`](docs/presentation/UCD26_Group11_Sima_Minukuri_Harapanahalli.pptx) |
+| Milestone document (exploratory study, personas, design rationale, evaluation plan and results) | [`docs/milestones/Famigo_Milestones.pdf`](docs/milestones/Famigo_Milestones.pdf) |
 | Intermediary presentation | [`docs/presentation/Famigo_Intermediary_Presentation.pdf`](docs/presentation/Famigo_Intermediary_Presentation.pdf) |
 | Low-fidelity wireframes | First version with points and photo proof: [`01-early-wireframes-points.png`](docs/wireframes/01-early-wireframes-points.png) · revised version: [`02-revised-wireframes.png`](docs/wireframes/02-revised-wireframes.png) |
 | **Evaluation data** (anonymised, 6 children) | [`docs/evaluation/data/famigo_all_participants.csv`](docs/evaluation/data/famigo_all_participants.csv) · column descriptions in [`docs/evaluation/README.md`](docs/evaluation/README.md) |
@@ -171,6 +172,7 @@ iosApp/                     iOS entry point (Xcode project)
 docs/
 ├── report/                 final report (PDF and LaTeX source)
 ├── presentation/           final and intermediary presentations
+├── milestones/             milestone document (sections 1–10)
 ├── evaluation/             anonymised data and analysis script
 ├── wireframes/             low-fidelity wireframes (first and revised version)
 └── screenshots/            screenshots used in this README
