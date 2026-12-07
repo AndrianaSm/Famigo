@@ -8,7 +8,7 @@ each child, and prints the table reported in the paper. Only the Python
 standard library is needed.
 
 Test: two-tailed paired-samples t-test (within-group design, df = n - 1).
-The yes/no extra task is reported as counts only. With six children all
+For the yes/no extra task, yes = 1 and no = 0. With six children all
 results are exploratory.
 """
 
@@ -97,9 +97,9 @@ def main():
         a, b = values(col, "A"), values(col, "B")
         line(label, f"{statistics.mean(a):.2f}", f"{statistics.mean(b):.2f}", paired_t(a, b))
 
-    yes_a = sum(by[(p, "A")]["extra_task"] == "yes" for p in kids)
-    yes_b = sum(by[(p, "B")]["extra_task"] == "yes" for p in kids)
-    line("Extra task accepted (of 6)", str(yes_a), str(yes_b))
+    ea = [float(by[(p, "A")]["extra_task"] == "yes") for p in kids]
+    eb = [float(by[(p, "B")]["extra_task"] == "yes") for p in kids]
+    line("Extra task accepted (of 6)", f"{sum(ea):.0f}", f"{sum(eb):.0f}", paired_t(ea, eb))
 
     combined = {"A": [0.0] * len(kids), "B": [0.0] * len(kids)}
     for col, label in RATINGS:
@@ -119,10 +119,12 @@ def main():
     untouched = {c: sum(float(by[(p, c)]["untouched"]) for p in kids) for c in "AB"}
     first = sum(r["extra_task"] == "yes" for r in rows if r["position"] == "1")
     second = sum(r["extra_task"] == "yes" for r in rows if r["position"] == "2")
+    recall = {pos: statistics.mean(float(r["recall_0_4"]) for r in rows if r["position"] == pos) for pos in "12"}
     plan = {c: statistics.mean(values("planning_s", c)) for c in "AB"}
     print(f"\nSessions with all 8 tasks done: {full} of {len(rows)}")
     print(f"Untouched tasks: A {untouched['A']:.0f}, B {untouched['B']:.0f}")
     print(f"Extra task accepted by round: first {first} of {len(kids)}, second {second} of {len(kids)}")
+    print(f"Tasks recalled by round: first {recall['1']:.2f}, second {recall['2']:.2f}")
     print(f"Mean planning time: A {plan['A']:.0f} s, B {plan['B']:.0f} s")
 
 

@@ -137,7 +137,7 @@ Full details are in the report; the data and the analysis script are in [`docs/e
 | Measure | A · Meeting | B · Assignment | p |
 |---|---|---|---|
 | Tasks completed (of 8) | 7.17 | 7.00 | 0.74 |
-| Extra task accepted (of 6) | 4 | 4 | – |
+| Extra task accepted (of 6) | 4 | 4 | 1.00 |
 | Tasks recalled (of 4) | 3.17 | 3.50 | 0.47 |
 | Mean of the 5 smiley ratings (post-hoc) | 4.13 | 3.73 | 0.012 |
 

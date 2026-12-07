@@ -17,7 +17,7 @@ This folder contains everything from the controlled evaluation described in the 
 - **Per condition:** simulated school week (Monday–Friday, 8 task occasions, *Done* or *Later*), 2 minutes of free exploration,
   five smiley ratings (1–5), an optional extra task (yes/no), a 4-minute distraction task and a recall question.
 - **Counterbalancing:** 3 children started with A, 3 with B; two task sets of similar difficulty were rotated.
-- **Analysis:** means and two-tailed paired-samples t-tests (within-group design, df = 5); the yes/no extra task is reported as counts. With 6 children, all results are exploratory.
+- **Analysis:** means and two-tailed paired-samples t-tests (within-group design, df = 5); for the yes/no extra task, yes = 1 and no = 0. With 6 children, all results are exploratory.
 
 ## Reproducing the results
 
@@ -29,7 +29,7 @@ python3 analysis.py
 | Measure | A · Meeting | B · Assignment | p |
 |---|---|---|---|
 | Tasks completed (of 8) | 7.17 | 7.00 | 0.74 |
-| Extra task accepted (of 6) | 4 | 4 | – |
+| Extra task accepted (of 6) | 4 | 4 | 1.00 |
 | Tasks recalled (of 4) | 3.17 | 3.50 | 0.47 |
 | Mean of the 5 smiley ratings (post-hoc) | 4.13 | 3.73 | 0.012 |
 
